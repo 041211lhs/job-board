@@ -4469,6 +4469,29 @@
      "note": "자소서 70%"
     }
    }
+  },
+  {
+   "group": "기타 공공기관",
+   "name": "한국산업단지공단",
+   "region": "대구",
+   "aliases": [],
+   "site": "https://www.kicox.or.kr"
+  },
+  {
+   "group": "기타 공공기관",
+   "name": "한국산업기술기획평가원",
+   "region": "대구",
+   "aliases": [
+    "한국산업기술평가관리원"
+   ],
+   "site": "https://www.keit.re.kr"
+  },
+  {
+   "group": "기타 공공기관",
+   "name": "한국산업인력공단",
+   "region": "울산",
+   "aliases": [],
+   "site": "https://www.hrdkorea.or.kr"
   }
  ]
 }
