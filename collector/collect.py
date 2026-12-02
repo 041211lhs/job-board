@@ -199,6 +199,7 @@ def alio_detail(idx):
 # ---------------- 클린아이 (공공데이터포털 공식 API) ----------------
 # 사이트 직접 수집은 robots.txt로 금지되어 있어, 같은 데이터를 주는 공식 API를 쓴다.
 # https://www.data.go.kr/data/15159757/openapi.do · 인증키는 GitHub Secrets의 DATA_GO_KR_KEY
+CE_NOTE = []  # 실패 이유(인증키는 넣지 않음)
 CE_API = 'https://apis.data.go.kr/B551982/openApiEmployInfo/openXmlEmployInfo'
 
 
@@ -206,6 +207,7 @@ def cleaneye_list():
     key = os.environ.get('DATA_GO_KR_KEY', '').strip()
     if not key:
         print('  클린아이: 인증키(DATA_GO_KR_KEY)가 없어 건너뜀')
+        CE_NOTE.append('키 없음')
         return []
     if '%' not in key:
         key = urllib.parse.quote(key, safe='')
@@ -218,11 +220,15 @@ def cleaneye_list():
                 root = ET.fromstring(r.read())
         except Exception as e:
             print(f'  ! 클린아이 0070{n:02d} 실패: {type(e).__name__} {getattr(e, "code", "")}')
+            CE_NOTE.append(f'{n:02d} {type(e).__name__} {getattr(e, "code", "")}')
             continue
         code = (root.findtext('.//resultCode') or root.findtext('.//returnReasonCode') or '').strip()
         items = list(root.iter('item'))
         if not items:
             print(f'  클린아이 0070{n:02d}: 0건 (결과코드 {code})')
+            CE_NOTE.append(f'{n:02d} 0건 코드{code}')
+        elif n == 1:
+            CE_NOTE.append('예시 ' + json.dumps({c.tag: (c.text or '')[:40] for c in items[0] if c.tag in ('ENT_NAME', 'PUB_DATE', 'PUB_END_DATE', 'URL', 'JOB_TYPE', 'WORK_PLACE', 'SIDO_CD', 'NO')}, ensure_ascii=False) + f' 총{len(items)}')
         for it in items:
             v = {c.tag.upper(): (c.text or '').strip() for c in it}
             posted, deadline = ymd8(v.get('PUB_DATE')), ymd8(v.get('PUB_END_DATE'))
@@ -389,7 +395,8 @@ def main():
             j['open'] = False
         j['alert'] = wanted(j)
 
-    db.update({'updated': now, 'new_today': new_ids, 'jobs': jobs})
+    from collections import Counter
+    db.update({'sources': dict(Counter(j['src'] for j in fetched)), 'cleaneye_note': CE_NOTE, 'updated': now, 'new_today': new_ids, 'jobs': jobs})
     with open(JOBS, 'w', encoding='utf-8') as f:
         json.dump(db, f, ensure_ascii=False, indent=0)
     # 예상 일정(WATCH_DONE): 실제 공고가 올라오면 '떴음'으로 표시
