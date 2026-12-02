@@ -5,6 +5,7 @@
   - 잡알리오(job.alio.go.kr): 공공기관 전체
   - 클린아이 잡플러스(job.cleaneye.go.kr): 지방공기업·출자출연기관(신용보증재단 등)
   - recruiter.co.kr 채용 사이트: 일부 시중은행·기관
+  - 링커리어: 은행 인턴·서포터즈 (KB 국디서, 농협, 우리, iM 등)
 기관 목록과 별칭은 docs/data/orgs.json 에서 읽는다.
 """
 import json, re, html, os, sys, time, datetime
@@ -109,7 +110,7 @@ OTHER = re.compile(r'이사장|원장|개방형|실장|본부장|경력직|경�
 TECH = re.compile(r'기술직|기능직|기계|전기|전자|화학|화공|토목|건축|설비|ICT|전산|정보보안|연구직|연구원\)|인턴연구원|위촉연구원|박사후|간호|의사|약사|운전|시설관리|조리|미화')
 TECH_STRICT = re.compile(r'\((연구직|인턴연구원|위촉연구원|박사후|연구원|기계|전기|화학|토목|건축|ICT|전산|정보보안)[^)]*\)|도급강사|생활체육|체육센터|스포츠센터')
 RESTRICT = re.compile(r'장애|보훈|고졸|특성화고')
-KINDS = ['체험형 인턴', '채용형 인턴', '신입 정규직', '계약직·기간제', '직원 채용(종류 확인)']
+KINDS = ['체험형 인턴', '채용형 인턴', '서포터즈', '신입 정규직', '계약직·기간제', '직원 채용(종류 확인)']
 
 
 def kind_tags(work_type, title):
@@ -117,10 +118,12 @@ def kind_tags(work_type, title):
     k = []
     if '청년인턴(체험형)' in tokens or '체험형' in title:
         k.append('체험형 인턴')
-    if '청년인턴(채용형)' in tokens or '채용형' in title:
+    if '청년인턴(채용형)' in tokens or re.search(r'채용형|채용연계|채용전환', title):
         k.append('채용형 인턴')
     if '인턴' in title and not k:
         k.append('체험형 인턴')
+    if '서포터즈' in title:
+        k.append('서포터즈')
     if re.search(r'신입', title) or (('정규직' in tokens or re.search(r'(?<!비)정규직|공개채용|공채|일반직|[5-7]급|행원', title))
                                      and not CONTRACT.search(title) and not OTHER.search(title)):
         k.append('신입 정규직')
@@ -238,6 +241,46 @@ def recruiter_list(sub, org_name):
     return out
 
 
+# ---------------- 링커리어 ----------------
+# KB(인크루트)·농협·우리은행 채용 사이트는 자동 수집을 막거나 지원하지 않아 링커리어 공개 검색으로 대신 찾는다.
+LK_QUERIES = ['국민은행', '디지털 서포터즈', '농협', '농협은행', '우리은행', '하나은행', '신한은행', '기업은행', 'iM뱅크', '아이엠뱅크',
+              '경남은행', '부산은행', '수협은행', '카카오뱅크', '토스뱅크', '케이뱅크', '은행 인턴', '금융 인턴', '체험형 인턴', '동계 인턴']
+LK_BANK = re.compile(r'국민은행|농협|우리은행|하나은행|신한은행|기업은행|iM뱅크|아이엠뱅크|경남은행|부산은행|수협은행|카카오뱅크|토스뱅크|케이뱅크', re.I)
+LK_KIND = re.compile(r'인턴|서포터즈|행원|신규직원|신입직원|텔러|사무지원', re.I)
+LK_SKIP = re.compile(r'미국|엔지니어|개발자|디자이너|디자인|콩쿠르|논문|공모전|사세')
+
+
+def linkareer_list():
+    found = {}
+    for q in LK_QUERIES:
+        t = get('https://linkareer.com/search?q=' + urllib.parse.quote(q))
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', t, re.S)
+        if not m:
+            continue
+        stack = [json.loads(m.group(1))]
+        while stack:
+            o = stack.pop()
+            if isinstance(o, dict):
+                if o.get('__typename') == 'Activity' and o.get('title') and o.get('recruitCloseAt'):
+                    found[o['id']] = o
+                stack.extend(o.values())
+            elif isinstance(o, list):
+                stack.extend(o)
+        time.sleep(1)
+
+    def d(ms):
+        return datetime.datetime.fromtimestamp(ms / 1000, KST).date().isoformat() if ms else ''
+    out = []
+    for i, a in found.items():
+        title, org = a['title'].strip(), a.get('organizationName') or ''
+        if not LK_BANK.search(org + ' ' + title) or not LK_KIND.search(title) or LK_SKIP.search(title):
+            continue
+        out.append({'src': '링커리어', 'id': f'lk-{i}', 'title': title, 'org': org, 'loc': '',
+                    'work_type': '디지털 서포터즈' if '서포터즈' in title else '',
+                    'posted': d(a.get('createdAt')), 'deadline': d(a['recruitCloseAt']), 'url': f'https://linkareer.com/activity/{i}'})
+    return out
+
+
 # ---------------- 메인 ----------------
 def main():
     orgs = load_orgs()
@@ -255,6 +298,15 @@ def main():
     for o in orgs:
         if o.get('recruiter'):
             r = recruiter_list(o['recruiter'], o['name']); print(o['name'], len(r)); fetched += r
+
+    # 같은 은행 공고가 공식 사이트에도 있으면 링커리어 쪽은 넣지 않는다 (제목 겹침 제거)
+    def key(j):
+        o = match_org(orgs, j['org'], j['title'])
+        t = re.sub(r'\[[^\]]*\]|\([^)]*\)|[^가-힣0-9A-Za-z]|채용공고|채용|모집|공고|안내|(주)', '', j['title'])
+        return (o['name'] if o else j['org'], t.replace(norm(o['name']) if o else '', ''), j['deadline'])
+    seen = {key(j) for j in fetched}
+    lk = linkareer_list(); print('링커리어', len(lk))
+    fetched += [j for j in lk if key(j) not in seen]
 
     new_ids = []
     for j in fetched:
@@ -299,6 +351,23 @@ def main():
     db.update({'updated': now, 'new_today': new_ids, 'jobs': jobs})
     with open(JOBS, 'w', encoding='utf-8') as f:
         json.dump(db, f, ensure_ascii=False, indent=0)
+    # 예상 일정(WATCH_DONE): 실제 공고가 올라오면 '떴음'으로 표시
+    with open(os.path.join(DATA, 'watch.json'), encoding='utf-8') as f:
+        watch = json.load(f)
+    for w in watch:
+        hit = [j for j in jobs.values() if (j.get('posted') or '') >= '2026-11-15'
+               and re.search(w['match'], (j.get('org_key') or '') + ' ' + j['org'] + ' ' + j['title'])]
+        hit.sort(key=lambda j: j['posted'])
+        w['found'] = hit[-1]['url'] if hit else ''
+    with open(os.path.join(DATA, 'watch.json'), 'w', encoding='utf-8') as f:
+        json.dump(watch, f, ensure_ascii=False, indent=1)
+
+    # 아이폰 위젯용 작은 파일
+    main_kinds = {'체험형 인턴', '채용형 인턴', '서포터즈', '신입 정규직'}
+    wl = sorted((j for j in jobs.values() if j['open'] and j['target'] and set(j.get('kinds', [])) & main_kinds), key=lambda j: j['deadline'])
+    with open(os.path.join(DATA, 'widget.json'), 'w', encoding='utf-8') as f:
+        json.dump({'updated': now, 'jobs': [{'org': j['org_key'] or j['org'], 'title': j['title'], 'kinds': j['kinds'],
+                                             'deadline': j['deadline'], 'url': j['url']} for j in wl[:30]]}, f, ensure_ascii=False)
     tgt = sum(1 for i in new_ids if jobs[i]['target'])
     print(f'완료: 전체 {len(jobs)}건, 오늘 새 공고 {len(new_ids)}건(관심 기관 {tgt}건)')
 

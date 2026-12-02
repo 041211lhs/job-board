@@ -2806,7 +2806,6 @@
    "aliases": [
     "국민은행"
    ],
-   "recruiter": "kbstar",
    "research": {
     "status": "일부 확인",
     "updated": "2026-10",
@@ -2843,7 +2842,10 @@
      "fit": "unk",
      "note": ""
     }
-   }
+   },
+   "manual": true,
+   "site": "https://recruit.incruit.com/kbstar/job/",
+   "manual_note": "채용 사이트를 옮김 — 인턴·디지털 서포터즈는 링커리어로 자동 확인, 텔러 공고는 직접 확인"
   },
   {
    "group": "시중은행",
@@ -2969,7 +2971,7 @@
    },
    "manual": true,
    "site": "https://wooribank.recruiter.co.kr",
-   "manual_note": "자동 수집 안 됨 — 우리은행 채용 홈페이지 직접 확인"
+   "manual_note": "인턴은 링커리어로 자동 확인, 공식 페이지도 직접 확인"
   },
   {
    "group": "시중은행",
@@ -3012,8 +3014,8 @@
     }
    },
    "manual": true,
-   "site": "https://with.nonghyup.com",
-   "manual_note": "자동 수집 안 됨 — NH 채용 홈페이지 직접 확인"
+   "site": "https://nhbank.incruit.com",
+   "manual_note": "인턴은 링커리어로 자동 확인, 공식 페이지도 직접 확인"
   },
   {
    "group": "시중은행",
@@ -3102,6 +3104,28 @@
      "note": "창원 본점"
     }
    }
+  },
+  {
+   "group": "시중은행",
+   "name": "iM뱅크",
+   "region": "기타",
+   "city": "대구",
+   "aliases": [
+    "아이엠뱅크",
+    "대구은행"
+   ],
+   "site": "https://im.recruiter.co.kr",
+   "recruiter": "im"
+  },
+  {
+   "group": "시중은행",
+   "name": "카카오뱅크",
+   "region": "기타",
+   "city": "성남",
+   "aliases": [],
+   "manual": true,
+   "site": "https://recruit.kakaobank.com",
+   "manual_note": "인턴은 링커리어로 자동 확인"
   },
   {
    "group": "지역 공공기관",
@@ -4130,9 +4154,7 @@
    "group": "해외지사 공공기관",
    "name": "한국관광공사",
    "region": "강원",
-   "aliases": [
-    "관광공사"
-   ],
+   "aliases": [],
    "research": {
     "status": "일부 확인",
     "updated": "2026-10",

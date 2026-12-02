@@ -1,21 +1,22 @@
 const REGIONS = ['서울', '창원', '부산', '진주', '그 외 경남', '기타'];
-const KINDS = ['체험형 인턴', '채용형 인턴', '신입 정규직', '계약직·기간제', '직원 채용(종류 확인)'];
+const KINDS = ['체험형 인턴', '채용형 인턴', '서포터즈', '신입 정규직', '계약직·기간제', '직원 채용(종류 확인)'];
 const GROUPS = ['금융공기업', '금융기관(비공공)', '신용보증재단', '시중은행', '지역 공공기관', '해외지사 공공기관', '기타 공공기관'];
 // 내가 가진 자격증 (자격증 효율표 표시용)
 const MINE = { 'TESAT': '2급 보유', '컴퓨터활용능력': '2급 보유', 'ERP정보관리사': '회계 2급 보유', 'TOEIC': '770', 'TOEIC Speaking': 'IH', '한국사능력검정시험': '81회(11/28) 재응시' };
 
-const state = { tab: 'open', q: '', org: '', orgQ: '', orgView: 'table', cmpGroup: '', onlyTarget: true, regions: new Set(), kinds: new Set(['체험형 인턴', '채용형 인턴', '신입 정규직', '계약직·기간제']), groups: new Set(), orgGroup: '' };
-let JOBS = [], ORGS = [], UPDATED = '', NEW = new Set();
+const state = { tab: 'open', q: '', org: '', orgQ: '', orgView: 'table', cmpGroup: '', onlyTarget: true, regions: new Set(), kinds: new Set(['체험형 인턴', '채용형 인턴', '서포터즈', '신입 정규직', '계약직·기간제']), groups: new Set(), orgGroup: '' };
+let JOBS = [], ORGS = [], WATCH = [], UPDATED = '', NEW = new Set();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => { const d = new Date(Date.now() + 9 * 3600e3); return d.toISOString().slice(0, 10); };
 const dday = dl => dl ? Math.round((new Date(dl) - new Date(today())) / 864e5) : null;
 
-try { const saved = JSON.parse(localStorage.getItem('jb-filter2') || 'null'); if (saved) { state.onlyTarget = saved.onlyTarget; state.regions = new Set(saved.regions); state.kinds = new Set(saved.kinds); state.groups = new Set(saved.groups); } } catch (e) {}
-const save = () => { try { localStorage.setItem('jb-filter2', JSON.stringify({ onlyTarget: state.onlyTarget, regions: [...state.regions], kinds: [...state.kinds], groups: [...state.groups] })); } catch (e) {} };
+try { const saved = JSON.parse(localStorage.getItem('jb-filter2') || 'null'); if (saved) { state.onlyTarget = saved.onlyTarget; state.regions = new Set(saved.regions); state.kinds = new Set(saved.kinds); if (!saved.v3 && state.kinds.size) state.kinds.add('서포터즈'); state.groups = new Set(saved.groups); } } catch (e) {}
+const save = () => { try { localStorage.setItem('jb-filter2', JSON.stringify({ v3: true, onlyTarget: state.onlyTarget, regions: [...state.regions], kinds: [...state.kinds], groups: [...state.groups] })); } catch (e) {} };
 
 async function load() {
   const [j, o] = await Promise.all([fetch('data/jobs.json?' + Date.now()).then(r => r.json()), fetch('data/orgs.json?' + Date.now()).then(r => r.json())]);
+  WATCH = await fetch('data/watch.json?' + Date.now()).then(r => r.json()).catch(() => []);
   JOBS = Object.values(j.jobs); UPDATED = j.updated; NEW = new Set(j.new_today || []); ORGS = o.orgs;
   $('#updated').textContent = `마지막 갱신 ${UPDATED.replace('T', ' ').slice(0, 16)} · 진행 중 ${JOBS.filter(x => x.open).length}건 · 누적 ${JOBS.length}건`;
   chips(); const h = location.hash.slice(1); if (['open', 'archive', 'exam', 'orgs', 'certs', 'manual'].includes(h)) go(h); else render();
@@ -225,6 +226,8 @@ function renderExam() {
 }
 
 function renderManual() {
+  const md = s => s.slice(5).replace('-', '/');
+  $('#watchList').innerHTML = WATCH.filter(w => w.found || w.to >= today()).sort((a, b) => a.from.localeCompare(b.from)).map(w => `<li><a href="${esc(w.found || w.url)}" target="_blank" rel="noopener"><b>${esc(w.org)} ${esc(w.title)}</b></a><span>${w.found ? '공고 떴음 · 눌러서 원문 보기' : esc((w.unknown ? '' : `예상 ${md(w.from)}~${md(w.to)} · `) + w.basis)}</span></li>`).join('');
   const L = ORGS.filter(o => o.manual);
   $('#manualList').innerHTML = L.map(o => `<li><a href="${esc(o.site)}" target="_blank" rel="noopener"><b>${esc(o.name)}</b></a><span>${esc(o.group)} · ${esc(o.manual_note || '채용 페이지 직접 확인')}</span></li>`).join('') || '<li>없음</li>';
 }

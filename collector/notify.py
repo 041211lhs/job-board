@@ -8,7 +8,7 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 TODAY = datetime.datetime.now(KST).date()
 HOOK = os.environ.get('DISCORD_WEBHOOK', '')
 SITE = os.environ.get('SITE_URL', '')
-MAIN = {'체험형 인턴', '채용형 인턴', '신입 정규직'}
+MAIN = {'서포터즈', '체험형 인턴', '채용형 인턴', '신입 정규직'}
 
 db = json.load(open(os.path.join(ROOT, 'docs', 'data', 'jobs.json'), encoding='utf-8'))
 jobs = db['jobs']
@@ -17,7 +17,7 @@ jobs = db['jobs']
 def line(j):
     dl = j.get('deadline') or ''
     d = (datetime.date.fromisoformat(dl) - TODAY).days if dl else None
-    dd = '상시' if d is None else ('D-DAY' if d == 0 else f'D-{d}')
+    dd = '상시' if d is None or d > 3650 else ('D-DAY' if d == 0 else f'D-{d}')
     return f"• **{j.get('org_key') or j['org']}** {j['title'][:60]} `{'/'.join(j.get('kinds', []))}` `{','.join(j.get('regions', []))}` {dd} <{j['url']}>"
 
 
@@ -48,7 +48,30 @@ def wanted(j):
 
 new = [jobs[i] for i in db.get('new_today', []) if i in jobs and wanted(jobs[i])]
 new.sort(key=lambda j: (not j.get('target'), j.get('deadline') or '9999'))
-send(f'📢 새 공고 {len(new)}건 ({TODAY:%m/%d})', [line(j) for j in new])
+INTERN = {'체험형 인턴', '채용형 인턴', '서포터즈'}
+
+
+def is_intern(j):
+    return j.get('target') and set(j.get('kinds', [])) & INTERN
+
+
+first = [j for j in new if is_intern(j)]
+rest = [j for j in new if not is_intern(j)]
+send(f'🎯 관심 기관 인턴·서포터즈 새 공고 {len(first)}건 ({TODAY:%m/%d})', [line(j) for j in first])
+send(f'📢 그 외 새 공고 {len(rest)}건 ({TODAY:%m/%d})', [line(j) for j in rest])
+
+# 인턴은 놓치지 않게 7일 전·당일에도 다시 알림 (2일 전은 아래 공통 알림)
+for n, label in ((7, '마감 7일 전'), (0, '오늘 마감')):
+    day = (TODAY + datetime.timedelta(days=n)).isoformat()
+    again = [j for j in jobs.values() if j.get('open') and is_intern(j) and j.get('deadline') == day]
+    send(f'🎯 인턴·서포터즈 {label} {len(again)}건', [line(j) for j in again])
+
+# 예상 시기 시작일과 매주 월요일에, 아직 안 뜬 공고를 알려 줌
+watch = json.load(open(os.path.join(ROOT, 'docs', 'data', 'watch.json'), encoding='utf-8'))
+WEEK = (TODAY + datetime.timedelta(days=7)).isoformat()
+due = [w for w in watch if not w.get('found') and not w.get('unknown')
+       and (w['from'] == TODAY.isoformat() or (TODAY.weekday() == 0 and w['from'] <= WEEK and TODAY.isoformat() <= w['to']))]
+send('🗓 곧 뜰 수 있는 인턴 (예년 기준 예상)', [f"• **{w['org']}** {w['title']} · {w['basis']} <{w['url']}>" for w in due])
 
 soon = [j for j in jobs.values() if j.get('open') and j.get('target') and j.get('deadline') == (TODAY + datetime.timedelta(days=2)).isoformat()]
 send(f'⏰ 마감 2일 전 {len(soon)}건', [line(j) for j in soon])
