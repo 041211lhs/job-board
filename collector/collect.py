@@ -281,6 +281,18 @@ def linkareer_list():
     return out
 
 
+HOME = {'서울', '창원', '부산', '진주', '그 외 경남'}
+MAIN = {'체험형 인턴', '채용형 인턴', '서포터즈', '신입 정규직'}
+
+
+def wanted(j):
+    # 디스코드로 보내는 기준: 관심 기관은 전부, 기타 공공기관은 인턴·신입 정규직 + 내 지역 계약직·기간제
+    if not j.get('open'):
+        return False
+    k = set(j.get('kinds', []))
+    return bool(j.get('target') or k & MAIN or ('계약직·기간제' in k and set(j.get('regions', [])) & HOME))
+
+
 # ---------------- 메인 ----------------
 def main():
     orgs = load_orgs()
@@ -326,6 +338,8 @@ def main():
             continue  # 괄호로 기술·연구 분야를 명시한 공고
         old = jobs.get(j['id'])
         rec = old or {'first_seen': now}
+        if old and old.get('deadline') and j['deadline'] and (old['deadline'], old.get('posted')) != (j['deadline'], j['posted']):
+            rec['changed'] = {'on': TODAY.isoformat(), 'from': f"{old.get('posted')}~{old['deadline']}"}
         rec.update({k: v for k, v in j.items() if k != 'idx'})
         rec['last_seen'] = now
         rec['target'] = target
@@ -347,6 +361,7 @@ def main():
         j['open'] = bool(dl) and datetime.date.fromisoformat(dl) >= TODAY
         if j.get('state') == '접수마감':
             j['open'] = False
+        j['alert'] = wanted(j)
 
     db.update({'updated': now, 'new_today': new_ids, 'jobs': jobs})
     with open(JOBS, 'w', encoding='utf-8') as f:
@@ -363,11 +378,10 @@ def main():
         json.dump(watch, f, ensure_ascii=False, indent=1)
 
     # 아이폰 위젯용 작은 파일
-    main_kinds = {'체험형 인턴', '채용형 인턴', '서포터즈', '신입 정규직'}
-    wl = sorted((j for j in jobs.values() if j['open'] and j['target'] and set(j.get('kinds', [])) & main_kinds), key=lambda j: j['deadline'])
+    wl = sorted((j for j in jobs.values() if j['open'] and j['target'] and set(j.get('kinds', [])) & MAIN), key=lambda j: j['deadline'])
     with open(os.path.join(DATA, 'widget.json'), 'w', encoding='utf-8') as f:
-        json.dump({'updated': now, 'jobs': [{'org': j['org_key'] or j['org'], 'title': j['title'], 'kinds': j['kinds'],
-                                             'deadline': j['deadline'], 'url': j['url']} for j in wl[:30]]}, f, ensure_ascii=False)
+        json.dump({'updated': now, 'total': sum(1 for j in jobs.values() if j['alert']), 'jobs': [{'org': j['org_key'] or j['org'], 'title': j['title'], 'kinds': j['kinds'],
+                                             'start': j.get('posted', ''), 'deadline': j['deadline'], 'url': j['url']} for j in wl[:30]]}, f, ensure_ascii=False)
     tgt = sum(1 for i in new_ids if jobs[i]['target'])
     print(f'완료: 전체 {len(jobs)}건, 오늘 새 공고 {len(new_ids)}건(관심 기관 {tgt}건)')
 

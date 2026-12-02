@@ -19,7 +19,7 @@ async function load() {
   WATCH = await fetch('data/watch.json?' + Date.now()).then(r => r.json()).catch(() => []);
   JOBS = Object.values(j.jobs); UPDATED = j.updated; NEW = new Set(j.new_today || []); ORGS = o.orgs;
   $('#updated').textContent = `마지막 갱신 ${UPDATED.replace('T', ' ').slice(0, 16)} · 진행 중 ${JOBS.filter(x => x.open).length}건 · 누적 ${JOBS.length}건`;
-  chips(); const h = location.hash.slice(1); if (['open', 'archive', 'exam', 'orgs', 'certs', 'manual'].includes(h)) go(h); else render();
+  chips(); const h = location.hash.slice(1); if (['open', 'archive', 'exam', 'orgs', 'certs', 'manual', 'alerts'].includes(h)) go(h); else render();
 }
 
 function chips() {
@@ -56,18 +56,18 @@ function jobCard(j) {
   return `<li class="job"><div class="head"><div class="dday ${cls}">${dTxt}</div><div class="main">
     <div class="org"><b>${esc(j.org_key || j.org)}</b> · ${esc(j.group)} · ${esc(j.src)}</div>
     <h3>${esc(j.title)}</h3>
-    <div class="tags">${isNew ? '<span class="tag new">NEW</span>' : ''}${(j.kinds || []).map(k => `<span class="tag ${k === '계약직·기간제' ? 'contract' : 'kind'}">${esc(k)}</span>`).join('')}${(j.regions || []).map(r => `<span class="tag">${esc(r)}</span>`).join('')}</div>
+    <div class="tags">${isNew ? '<span class="tag new">NEW</span>' : ''}${(j.posted || '') > today() ? `<span class="tag">접수 전 · ${j.posted.slice(5).replace('-', '/')} 시작 예정</span>` : ''}${(j.kinds || []).map(k => `<span class="tag ${k === '계약직·기간제' ? 'contract' : 'kind'}">${esc(k)}</span>`).join('')}${(j.regions || []).map(r => `<span class="tag">${esc(r)}</span>`).join('')}</div>
     <details><summary>자세히</summary><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       <div class="btns"><a href="${esc(j.url)}" target="_blank" rel="noopener">원문 공고 열기</a>${files}${org && org.research && org.research.status ? `<a href="#" data-org="${esc(org.name)}">이 기관 채용조건</a>` : ''}</div>
     </details></div></div></li>`;
 }
 
 function renderJobs() {
-  const open = state.tab === 'open';
-  let L = filtered(open);
+  const open = state.tab !== 'archive';
+  let L = state.tab === 'alerts' ? JOBS.filter(j => j.alert && j.open && dday(j.deadline) >= 0 && (!state.q.trim() || (j.org + ' ' + j.title + ' ' + (j.org_key || '')).toLowerCase().includes(state.q.trim().toLowerCase()))) : filtered(open);
   L.sort(open ? (a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999') : (a, b) => (b.deadline || '').localeCompare(a.deadline || ''));
   $('#count').textContent = `${L.length}건` + (open ? ' · 마감 임박 순' : ' · 최근 마감 순');
-  const el = open ? $('#openList') : $('#archiveList');
+  const el = state.tab === 'alerts' ? $('#alertsList') : open ? $('#openList') : $('#archiveList');
   el.innerHTML = L.length ? L.slice(0, 400).map(jobCard).join('') : '<li class="empty">조건에 맞는 공고가 없어요. 필터를 줄여 보세요.</li>';
 }
 
@@ -233,7 +233,9 @@ function renderManual() {
 }
 
 function render() {
-  const jobTab = state.tab === 'open' || state.tab === 'archive';
+  const jobTab = ['open', 'archive', 'alerts'].includes(state.tab);
+  const all = state.tab === 'alerts'; // 디스코드로 보내는 공고 전체: 필터 없이 마감순
+  document.querySelectorAll('#filters .chips, #filters .switch').forEach(x => { x.style.display = all ? 'none' : ''; });
   $('#filters').style.display = jobTab ? '' : 'none';
   if (jobTab) renderJobs();
   if (state.tab === 'orgs') renderOrgs();

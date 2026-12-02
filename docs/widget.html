@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>채용 위젯 설치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+body { margin: 0 auto; max-width: 520px; padding: 28px 20px 48px; color: #191919; line-height: 1.55;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; }
+h1 { font-size: 22px; margin: 0 0 18px; }
+section { border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: #f1eefb; }
+section:nth-of-type(even) { background: #e7f3fb; }
+h2 { font-size: 15px; margin: 0 0 4px; }
+p { margin: 0; font-size: 14px; }
+a { color: inherit; }
+button { font: inherit; font-weight: 600; width: 100%; margin-top: 10px; padding: 12px; border: 0; border-radius: 8px; background: #191919; color: #fff; }
+textarea { width: 100%; height: 90px; margin-top: 10px; box-sizing: border-box; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>채용 위젯 설치</h1>
+<section>
+  <h2>1. 앱 설치</h2>
+  <p>App Store에서 <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a>을 설치해요. (무료) 할 일 위젯을 쓰고 있으면 이미 깔려 있어요.</p>
+</section>
+<section>
+  <h2>2. 코드 복사</h2>
+  <p>아래 버튼을 눌러요.</p>
+  <button id="copy" disabled>불러오는 중…</button>
+  <textarea id="code" readonly hidden></textarea>
+</section>
+<section>
+  <h2>3. Scriptable에 붙여넣기</h2>
+  <p>Scriptable을 열고 오른쪽 위 <b>+</b>를 눌러 빈 화면을 길게 누른 뒤 <b>붙여넣기</b>해요. 맨 위 제목을 <b>채용</b>로 바꾸고 <b>Done</b>을 눌러요.</p>
+</section>
+<section>
+  <h2>4. 홈 화면에 추가</h2>
+  <p>홈 화면 빈 곳을 길게 누르고 <b>편집 → 위젯 추가</b>에서 <b>Scriptable</b>을 골라 <b>중간 크기</b>를 추가해요. 위젯을 길게 눌러 <b>위젯 편집</b>에서 Script를 <b>채용</b>로 고르면 끝이에요.</p>
+</section>
+<script>
+const btn = document.getElementById('copy');
+const area = document.getElementById('code');
+fetch('widget.js').then((r) => { if (!r.ok) throw 0; return r.text(); }).then((code) => {
+  area.value = code;
+  btn.disabled = false;
+  btn.textContent = '코드 복사';
+  btn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = '복사했어요';
+    } catch (e) {
+      area.hidden = false;
+      area.select();
+      btn.textContent = '아래 글을 전체 선택해서 복사해 주세요';
+    }
+  };
+}).catch(() => { btn.textContent = '불러오지 못했어요. 새로고침해 주세요.'; });
+</script>
+</body>
+</html>

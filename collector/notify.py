@@ -8,7 +8,6 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 TODAY = datetime.datetime.now(KST).date()
 HOOK = os.environ.get('DISCORD_WEBHOOK', '')
 SITE = os.environ.get('SITE_URL', '')
-MAIN = {'서포터즈', '체험형 인턴', '채용형 인턴', '신입 정규직'}
 
 db = json.load(open(os.path.join(ROOT, 'docs', 'data', 'jobs.json'), encoding='utf-8'))
 jobs = db['jobs']
@@ -18,6 +17,8 @@ def line(j):
     dl = j.get('deadline') or ''
     d = (datetime.date.fromisoformat(dl) - TODAY).days if dl else None
     dd = '상시' if d is None or d > 3650 else ('D-DAY' if d == 0 else f'D-{d}')
+    if (j.get('posted') or '') > TODAY.isoformat():
+        dd += f" · 아직 접수 전({j['posted'][5:].replace('-', '/')} 시작 예정, 바뀔 수 있음)"
     return f"• **{j.get('org_key') or j['org']}** {j['title'][:60]} `{'/'.join(j.get('kinds', []))}` `{','.join(j.get('regions', []))}` {dd} <{j['url']}>"
 
 
@@ -35,15 +36,8 @@ def send(title, lines):
         urllib.request.urlopen(req, timeout=20)
 
 
-HOME = {'서울', '창원', '부산', '진주', '그 외 경남'}
-
-
 def wanted(j):
-    # 관심 기관은 전부, 기타 공공기관은 인턴·신입 정규직 + 내 지역 계약직·기간제
-    if not j.get('open'):
-        return False
-    k = set(j.get('kinds', []))
-    return j.get('target') or k & MAIN or ('계약직·기간제' in k and set(j.get('regions', [])) & HOME)
+    return j.get('alert')  # 기준은 collect.py의 wanted()
 
 
 new = [jobs[i] for i in db.get('new_today', []) if i in jobs and wanted(jobs[i])]
@@ -59,6 +53,12 @@ first = [j for j in new if is_intern(j)]
 rest = [j for j in new if not is_intern(j)]
 send(f'🎯 관심 기관 인턴·서포터즈 새 공고 {len(first)}건 ({TODAY:%m/%d})', [line(j) for j in first])
 send(f'📢 그 외 새 공고 {len(rest)}건 ({TODAY:%m/%d})', [line(j) for j in rest])
+
+# 미리 등록됐던 공고의 접수가 시작되는 날 / 접수 기간이 바뀐 날
+started = [j for j in jobs.values() if j.get('open') and is_intern(j) and j.get('posted') == TODAY.isoformat() and j.get('first_seen', '')[:10] < TODAY.isoformat()]
+send(f'🎯 오늘 접수 시작 {len(started)}건', [line(j) for j in started])
+moved = [j for j in jobs.values() if j.get('open') and is_intern(j) and (j.get('changed') or {}).get('on') == TODAY.isoformat()]
+send(f'🔁 접수 기간 변경 {len(moved)}건', [line(j) + f" (이전 {j['changed']['from']} → {j['posted']}~{j['deadline']})" for j in moved])
 
 # 인턴은 놓치지 않게 7일 전·당일에도 다시 알림 (2일 전은 아래 공통 알림)
 for n, label in ((7, '마감 7일 전'), (0, '오늘 마감')):
