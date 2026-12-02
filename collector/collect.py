@@ -3,12 +3,13 @@
 
 수집처
   - 잡알리오(job.alio.go.kr): 공공기관 전체
-  - 클린아이 잡플러스(job.cleaneye.go.kr): 지방공기업·출자출연기관(신용보증재단 등)
+  - 클린아이(공공데이터포털 공식 API): 지방공기업·출자출연기관(신용보증재단 등)
   - recruiter.co.kr 채용 사이트: 일부 시중은행·기관
   - 링커리어: 은행 인턴·서포터즈 (KB 국디서, 농협, 우리, iM 등)
 기관 목록과 별칭은 docs/data/orgs.json 에서 읽는다.
 """
-import json, re, html, os, sys, time, datetime
+import json, re, html, os, sys, time, datetime, hashlib
+import xml.etree.ElementTree as ET
 import urllib.request, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -195,31 +196,56 @@ def alio_detail(idx):
     }
 
 
-# ---------------- 클린아이 ----------------
-def cleaneye_list(max_pages=40):
-    out = []
-    for page in range(1, max_pages + 1):
-        t = get('https://job.cleaneye.go.kr/user/selectYpRecruitment.do', {'pageIndex': page, 'status': ''},
-                {'X-Requested-With': 'XMLHttpRequest', 'Referer': 'https://job.cleaneye.go.kr/user/ypRecruitment.do'})
+# ---------------- 클린아이 (공공데이터포털 공식 API) ----------------
+# 사이트 직접 수집은 robots.txt로 금지되어 있어, 같은 데이터를 주는 공식 API를 쓴다.
+# https://www.data.go.kr/data/15159757/openapi.do · 인증키는 GitHub Secrets의 DATA_GO_KR_KEY
+CE_API = 'https://apis.data.go.kr/B551982/openApiEmployInfo/openXmlEmployInfo'
+
+
+def cleaneye_list():
+    key = os.environ.get('DATA_GO_KR_KEY', '').strip()
+    if not key:
+        print('  클린아이: 인증키(DATA_GO_KR_KEY)가 없어 건너뜀')
+        return []
+    if '%' not in key:
+        key = urllib.parse.quote(key, safe='')
+    out = {}
+    for n in range(1, 18):  # 007001 서울 ~ 007017 세종
+        # get()은 실패 시 URL을 로그에 찍으므로 인증키가 새지 않게 직접 요청한다
         try:
-            L = json.loads(t)['list']
-        except Exception:
-            break
-        if not L:
-            break
-        old = 0
-        for x in L:
-            posted = ymd(x.get('pubDate'))
-            if posted and (TODAY - datetime.date.fromisoformat(posted)).days > 45:
-                old += 1
+            req = urllib.request.Request(f'{CE_API}?serviceKey={key}&sidoCd=0070{n:02d}&type=xml', headers=UA)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                root = ET.fromstring(r.read())
+        except Exception as e:
+            print(f'  ! 클린아이 0070{n:02d} 실패: {type(e).__name__} {getattr(e, "code", "")}')
+            continue
+        code = (root.findtext('.//resultCode') or root.findtext('.//returnReasonCode') or '').strip()
+        items = list(root.iter('item'))
+        if not items:
+            print(f'  클린아이 0070{n:02d}: 0건 (결과코드 {code})')
+        for it in items:
+            v = {c.tag.upper(): (c.text or '').strip() for c in it}
+            posted, deadline = ymd8(v.get('PUB_DATE')), ymd8(v.get('PUB_END_DATE'))
+            if not v.get('ENT_TITLE') or not deadline or deadline < TODAY.isoformat():
                 continue
-            out.append({'src': '클린아이', 'id': f"ce-{x.get('empyear')}-{x.get('ypEntId')}-{x.get('entSeq')}", 'title': x.get('entTitle', ''),
-                        'org': x.get('entName', ''), 'loc': x.get('localName', '') or '', 'work_type': '', 'posted': posted,
-                        'deadline': ymd(x.get('pubEndDate')),
-                        'url': f"https://job.cleaneye.go.kr/user/ypCareersData.do?empyear={x.get('empyear')}&ypEntId={x.get('ypEntId')}&entSeq={x.get('entSeq')}"})
-        if old == len(L):
-            break
-    return out
+            url = html.unescape(v.get('URL', ''))
+            if not url.startswith('http'):
+                url = 'https://job.cleaneye.go.kr/user/ypRecruitment.do'
+            # 사이트 주소의 고유값이 있으면 예전 id와 맞춰 중복을 막는다
+            m = re.search(r'empyear=(\w+).*?ypEntId=(\w+).*?entSeq=(\w+)', url)
+            uid = 'ce-' + '-'.join(m.groups()) if m else 'ce-' + hashlib.md5('|'.join(
+                [v.get('ENT_NAME', ''), v['ENT_TITLE'], deadline]).encode()).hexdigest()[:12]
+            out[uid] = {'src': '클린아이', 'id': uid, 'title': v['ENT_TITLE'], 'org': v.get('ENT_NAME', ''),
+                        'loc': v.get('WORK_PLACE') or v.get('SIDO_CD', ''), 'work_type': v.get('JOB_TYPE', ''),
+                        'posted': posted, 'deadline': deadline, 'url': url}
+        time.sleep(0.3)
+    return list(out.values())
+
+
+def ymd8(s):
+    """'20261210' 같은 형식도 받는다"""
+    m = re.match(r'\s*(\d{4})(\d{2})(\d{2})', s or '')
+    return f'{m[1]}-{m[2]}-{m[3]}' if m else ymd(s)
 
 
 # ---------------- recruiter.co.kr ----------------
