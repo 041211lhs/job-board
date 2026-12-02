@@ -2406,6 +2406,15 @@
    "city": "대전"
   },
   {
+   "group": "금융공기업",
+   "name": "신용회복위원회",
+   "region": "서울",
+   "aliases": [],
+   "manual": true,
+   "site": "https://www.ccrs.or.kr",
+   "manual_note": "일부 공고만 자동 확인(잡알리오·링커리어) — 공식 채용 페이지도 직접 확인"
+  },
+  {
    "group": "금융기관(비공공)",
    "name": "한국은행",
    "region": "서울",
@@ -2701,6 +2710,46 @@
    "manual": true,
    "site": "https://www.kmbco.com",
    "manual_note": "한국자금중개 — 홈페이지 공지 직접 확인"
+  },
+  {
+   "group": "금융기관(비공공)",
+   "name": "SGI서울보증",
+   "region": "서울",
+   "aliases": [
+    "서울보증보험",
+    "서울보증"
+   ],
+   "manual": true,
+   "site": "https://sgi.incruit.com",
+   "manual_note": "경력·전문직 공고는 자동 확인, 신입 공채는 sgi.incruit.com 직접 확인",
+   "recruiter": "sgic"
+  },
+  {
+   "group": "금융기관(비공공)",
+   "name": "한국신용정보원",
+   "region": "서울",
+   "aliases": [],
+   "manual": true,
+   "site": "https://www.kcredit.or.kr:1441/",
+   "manual_note": "일부 공고만 자동 확인(잡알리오·링커리어) — 공식 채용 페이지도 직접 확인"
+  },
+  {
+   "group": "금융기관(비공공)",
+   "name": "보험개발원",
+   "region": "서울",
+   "aliases": [],
+   "manual": true,
+   "site": "https://www.kidi.or.kr",
+   "manual_note": "일부 공고만 자동 확인(잡알리오·링커리어) — 공식 채용 페이지도 직접 확인"
+  },
+  {
+   "group": "금융기관(비공공)",
+   "name": "코스콤",
+   "region": "서울",
+   "aliases": [],
+   "manual": true,
+   "site": "https://www.koscom.co.kr",
+   "manual_note": "일부 공고만 자동 확인(잡알리오·링커리어) — 공식 채용 페이지도 직접 확인"
   },
   {
    "group": "신용보증재단",
