@@ -80,7 +80,7 @@ def match_org(orgs, org_name, title=''):
     return None
 
 
-def region_tags(locs, title, org):
+def region_tags(locs, title, org, org_src=''):
     """근무지 → 서울/창원/부산/진주/그 외 경남/기타 (복수 가능)"""
     text = ' '.join(locs) + ' ' + title
     tags = []
@@ -100,7 +100,7 @@ def region_tags(locs, title, org):
         home = (org or {}).get('region', '')
         if home in ('서울', '부산', '창원', '진주') and not locs:
             tags.append(home)
-    if not tags or any(l and not re.search(r'서울|부산|경남|경상남도|창원|진주', l) for l in locs):
+    if not tags or (org_src != '클린아이' and any(l and not re.search(r'서울|부산|경남|경상남도|창원|진주', l) for l in locs)):
         tags.append('기타')
     return sorted(set(tags), key=['서울', '창원', '부산', '진주', '그 외 경남', '기타'].index)
 
@@ -231,6 +231,7 @@ def cleaneye_list():
             CE_NOTE.append('예시 ' + json.dumps({c.tag: (c.text or '')[:40] for c in items[0] if c.tag in ('ENT_NAME', 'PUB_DATE', 'PUB_END_DATE', 'URL', 'JOB_TYPE', 'WORK_PLACE', 'SIDO_CD', 'NO')}, ensure_ascii=False) + f' 총{len(items)}')
         for it in items:
             v = {c.tag.upper(): (c.text or '').strip() for c in it}
+            v = {k: ('' if x.lower() == 'null' else x) for k, x in v.items()}  # 빈 값이 'null' 글자로 온다
             posted, deadline = ymd8(v.get('PUB_DATE')), ymd8(v.get('PUB_END_DATE'))
             if not v.get('ENT_TITLE') or not deadline or deadline < TODAY.isoformat():
                 continue
@@ -242,7 +243,7 @@ def cleaneye_list():
             uid = 'ce-' + '-'.join(m.groups()) if m else 'ce-' + hashlib.md5('|'.join(
                 [v.get('ENT_NAME', ''), v['ENT_TITLE'], deadline]).encode()).hexdigest()[:12]
             out[uid] = {'src': '클린아이', 'id': uid, 'title': v['ENT_TITLE'], 'org': v.get('ENT_NAME', ''),
-                        'loc': v.get('WORK_PLACE') or v.get('SIDO_CD', ''), 'work_type': v.get('JOB_TYPE', ''),
+                        'loc': ', '.join(x for x in (v.get('SIDO_CD', ''), v.get('WORK_PLACE', '').replace(',', ' ')) if x)[:80], 'work_type': v.get('JOB_TYPE', ''),
                         'posted': posted, 'deadline': deadline, 'url': url}
         time.sleep(0.3)
     return list(out.values())
@@ -381,7 +382,7 @@ def main():
             rec['detail'] = alio_detail(j['idx'])
             time.sleep(0.5)
         locs = (rec.get('detail') or {}).get('locs') or [x for x in re.split(r'\s*외\s*\d+|,', j['loc']) if x.strip()]
-        rec['regions'] = region_tags(locs, j['title'], o)
+        rec['regions'] = region_tags(locs, j['title'], o, j['src'])
         rec['kinds'] = kind_tags(((rec.get('detail') or {}).get('work_type_full') or '') + ',' + j['work_type'], j['title'])
         if not old:
             new_ids.append(j['id'])
