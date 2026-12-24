@@ -17,7 +17,7 @@
   "basis": "지난번 접수 2025.11.27~12.11, 그 전해 2025.1.8~13",
   "match": "주택도시보증.*인턴",
   "url": "https://www.khug.or.kr/hug/web/ci/re/cire000051.jsp",
-  "found": ""
+  "found": "https://job.alio.go.kr/recruitview.do?idx=308283"
  },
  {
   "org": "LH",
@@ -27,7 +27,7 @@
   "basis": "지난번 마감 2026.1.7",
   "match": "한국토지주택공사.*(체험형|청년인턴)",
   "url": "https://job.alio.go.kr",
-  "found": ""
+  "found": "https://job.alio.go.kr/recruitview.do?idx=308272"
  },
  {
   "org": "우체국금융개발원",
