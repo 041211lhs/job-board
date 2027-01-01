@@ -8805,8 +8805,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-304874": {
 "first_seen": "2026-10-18T21:59+09:00",
@@ -8859,8 +8859,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-304455": {
 "first_seen": "2026-10-18T21:59+09:00",
@@ -8909,8 +8909,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-304382": {
 "first_seen": "2026-10-18T21:59+09:00",
@@ -8963,8 +8963,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-304381": {
 "first_seen": "2026-10-18T21:59+09:00",
@@ -9017,8 +9017,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-304271": {
 "first_seen": "2026-10-18T21:59+09:00",
@@ -9067,8 +9067,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-2026-B000493-000010": {
 "first_seen": "2026-10-18T21:59+09:00",
@@ -12356,7 +12356,7 @@
 "deadline": "2022-04-30",
 "state": "접수마감",
 "url": "https://hanabank.recruiter.co.kr/career/jobs/93984",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "하나은행",
@@ -12431,7 +12431,7 @@
 "deadline": "2099-12-31",
 "state": "접수중",
 "url": "https://busanbank.recruiter.co.kr/career/jobs/266582",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK부산은행",
@@ -12481,7 +12481,7 @@
 "deadline": "2026-10-02",
 "state": "접수마감",
 "url": "https://busanbank.recruiter.co.kr/career/jobs/265750",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK부산은행",
@@ -13132,7 +13132,7 @@
 "deadline": "2099-12-31",
 "state": "접수중",
 "url": "https://knbank.recruiter.co.kr/career/jobs/202171",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -13182,7 +13182,7 @@
 "deadline": "2026-09-27",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/267588",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -13207,7 +13207,7 @@
 "deadline": "2026-10-02",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/265763",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -15542,7 +15542,7 @@
 "deadline": "2099-12-31",
 "state": "접수중",
 "url": "https://busanbank.recruiter.co.kr/career/jobs/269821",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK부산은행",
@@ -27643,8 +27643,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-306499": {
 "first_seen": "2026-10-31T10:21+09:00",
@@ -27697,8 +27697,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-306500": {
 "first_seen": "2026-10-31T10:21+09:00",
@@ -27751,8 +27751,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-306501": {
 "first_seen": "2026-10-31T10:21+09:00",
@@ -27805,8 +27805,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-306502": {
 "first_seen": "2026-10-31T10:21+09:00",
@@ -27859,8 +27859,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-306505": {
 "first_seen": "2026-10-31T10:21+09:00",
@@ -28754,8 +28754,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-306562": {
 "first_seen": "2026-11-03T12:15+09:00",
@@ -40337,8 +40337,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-307033": {
 "first_seen": "2026-11-16T10:31+09:00",
@@ -47385,8 +47385,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-307252": {
 "first_seen": "2026-11-20T11:47+09:00",
@@ -56642,7 +56642,7 @@
 "deadline": "2026-12-06",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/273776",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -56931,7 +56931,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-307643": {
@@ -57051,8 +57051,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-307641": {
 "first_seen": "2026-12-01T19:20+09:00",
@@ -59072,7 +59072,7 @@
 "deadline": "2026-12-10",
 "state": "접수마감",
 "url": "https://busanbank.recruiter.co.kr/career/jobs/274026",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK부산은행",
@@ -60158,7 +60158,7 @@
 "deadline": "2099-12-31",
 "state": "접수중",
 "url": "https://im.recruiter.co.kr/career/jobs/273674",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60183,7 +60183,7 @@
 "deadline": "2026-12-20",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/273666",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60212,7 +60212,7 @@
 "deadline": "2026-12-02",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/273506",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60266,7 +60266,7 @@
 "deadline": "2026-11-18",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/270365",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60291,7 +60291,7 @@
 "deadline": "2026-10-26",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/269607",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60316,7 +60316,7 @@
 "deadline": "2026-10-11",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/268414",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60366,7 +60366,7 @@
 "deadline": "2026-08-29",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/263249",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60389,9 +60389,9 @@
 "work_type": "경력",
 "posted": "2026-08-13",
 "deadline": "2026-09-30",
-"state": "접수마감_수정가능",
+"state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/263193",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60414,9 +60414,9 @@
 "work_type": "경력",
 "posted": "2026-08-13",
 "deadline": "2026-10-19",
-"state": "접수마감_수정가능",
+"state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/263192",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60439,9 +60439,9 @@
 "work_type": "경력",
 "posted": "2026-08-13",
 "deadline": "2026-10-19",
-"state": "접수마감_수정가능",
+"state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/263191",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60464,9 +60464,9 @@
 "work_type": "경력",
 "posted": "2026-08-13",
 "deadline": "2026-11-02",
-"state": "접수마감_수정가능",
+"state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/263190",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60491,7 +60491,7 @@
 "deadline": "2026-10-31",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/263034",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60591,7 +60591,7 @@
 "deadline": "2026-07-19",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/254699",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -60741,7 +60741,7 @@
 "deadline": "2025-09-29",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/228554",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -61290,7 +61290,7 @@
 "posted": "2026-10-21",
 "deadline": "2027-01-19",
 "url": "https://linkareer.com/activity/358453",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "카카오뱅크",
@@ -61574,8 +61574,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-154a295c25e7": {
 "first_seen": "2026-12-02T15:27+09:00",
@@ -65657,7 +65657,7 @@
 "kinds": [
 "직원 채용(종류 확인)"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-37568d6e5cbb": {
@@ -65681,7 +65681,7 @@
 "kinds": [
 "직원 채용(종류 확인)"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-405f6c10f94b": {
@@ -66209,7 +66209,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-51968a239e67": {
@@ -66233,7 +66233,7 @@
 "kinds": [
 "직원 채용(종류 확인)"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-9d79fe7c359c": {
@@ -66425,7 +66425,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-3df4d1de9de6": {
@@ -74348,7 +74348,7 @@
 "deadline": "2026-12-13",
 "state": "접수마감",
 "url": "https://im.recruiter.co.kr/career/jobs/274593",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -77319,7 +77319,7 @@
 "deadline": "2026-12-15",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/274808",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -80510,7 +80510,7 @@
 "deadline": "2026-12-20",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/274999",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -83078,8 +83078,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-56f56a20a816": {
 "first_seen": "2026-12-11T20:21+09:00",
@@ -84981,7 +84981,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308090": {
@@ -85039,7 +85039,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308079": {
@@ -86017,7 +86017,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-ce3a46e8247f": {
@@ -86368,7 +86368,7 @@
 "deadline": "2026-12-20",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/275424",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -86393,7 +86393,7 @@
 "deadline": "2026-12-20",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/275346",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -86418,7 +86418,7 @@
 "deadline": "2026-12-21",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/275502",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -86443,7 +86443,7 @@
 "deadline": "2026-12-27",
 "state": "접수마감",
 "url": "https://knbank.recruiter.co.kr/career/jobs/275453",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "BNK경남은행",
@@ -86635,7 +86635,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308113": {
@@ -86697,7 +86697,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308112": {
@@ -87892,8 +87892,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-308171": {
 "first_seen": "2026-12-18T10:09+09:00",
@@ -87946,7 +87946,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308173": {
@@ -88170,8 +88170,8 @@
 "kinds": [
 "신입 정규직"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-308155": {
 "first_seen": "2026-12-18T10:09+09:00",
@@ -88511,7 +88511,7 @@
 "deadline": "2099-12-31",
 "state": "접수중",
 "url": "https://im.recruiter.co.kr/career/jobs/275709",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -89531,7 +89531,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-3afb6b9b33b8": {
@@ -89651,7 +89651,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308127": {
@@ -89811,7 +89811,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-7b08f0152ef3": {
@@ -89897,7 +89897,7 @@
 "posted": "2026-12-21",
 "deadline": "2027-01-04",
 "url": "https://linkareer.com/activity/372552",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "카카오뱅크",
@@ -89922,7 +89922,7 @@
 "deadline": "2027-01-03",
 "state": "접수중",
 "url": "https://im.recruiter.co.kr/career/jobs/275921",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": true,
 "group": "시중은행",
 "org_key": "iM뱅크",
@@ -90420,7 +90420,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308299": {
@@ -91125,8 +91125,8 @@
 "kinds": [
 "신입 정규직"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-308262": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -91640,8 +91640,8 @@
 "kinds": [
 "신입 정규직"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-308238": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -91695,8 +91695,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-308266": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -91937,8 +91937,8 @@
 "kinds": [
 "체험형 인턴"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-308282": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -93243,8 +93243,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-a7ae0fe6c642": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -93315,8 +93315,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-34497825098a": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -93339,8 +93339,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-7b705213a2d7": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -93363,8 +93363,8 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-90fe7eeffa79": {
 "first_seen": "2026-12-24T11:10+09:00",
@@ -93627,7 +93627,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-a94eca0249e1": {
@@ -93771,7 +93771,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-c43c694c000e": {
@@ -94539,7 +94539,7 @@
 "kinds": [
 "직원 채용(종류 확인)"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-f4a3d43da5ee": {
@@ -94659,7 +94659,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-a27d4b3fd7f6": {
@@ -95093,7 +95093,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308360": {
@@ -95567,7 +95567,7 @@
 "kinds": [
 "직원 채용(종류 확인)"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-d309d558ff3c": {
@@ -96585,7 +96585,7 @@
 "kinds": [
 "직원 채용(종류 확인)"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "ce-c66d10e7936d": {
@@ -96927,7 +96927,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308401": {
@@ -98183,8 +98183,8 @@
 "kinds": [
 "채용형 인턴"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "alio-308422": {
 "first_seen": "2026-12-29T13:05+09:00",
@@ -98237,8 +98237,8 @@
 "kinds": [
 "채용형 인턴"
 ],
-"open": true,
-"alert": true
+"open": false,
+"alert": false
 },
 "ce-6c14d490e993": {
 "first_seen": "2026-12-29T13:05+09:00",
@@ -98780,7 +98780,7 @@
 "posted": "2026-12-28",
 "deadline": "2027-01-11",
 "url": "https://linkareer.com/activity/374048",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": false,
 "group": "기타 공공기관",
 "org_key": "",
@@ -98804,7 +98804,7 @@
 "posted": "2026-12-28",
 "deadline": "2027-01-06",
 "url": "https://linkareer.com/activity/373946",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": false,
 "group": "기타 공공기관",
 "org_key": "",
@@ -99372,7 +99372,7 @@
 "kinds": [
 "계약직·기간제"
 ],
-"open": true,
+"open": false,
 "alert": false
 },
 "alio-308448": {
@@ -102556,7 +102556,7 @@
 "posted": "2026-12-30",
 "deadline": "2027-01-03",
 "url": "https://linkareer.com/activity/374599",
-"last_seen": "2026-12-31T11:06+09:00",
+"last_seen": "2027-01-01T11:21+09:00",
 "target": false,
 "group": "기타 공공기관",
 "org_key": "",
@@ -102570,92 +102570,29 @@
 "alert": false
 }
 },
-"updated": "2026-12-31T11:06+09:00",
-"new_today": [
-"alio-308549",
-"alio-308526",
-"alio-308482",
-"alio-308532",
-"alio-308533",
-"alio-308534",
-"alio-308537",
-"alio-308539",
-"alio-308545",
-"alio-308546",
-"alio-308547",
-"alio-308548",
-"alio-308497",
-"alio-308499",
-"alio-308531",
-"alio-308527",
-"alio-308519",
-"alio-308516",
-"alio-308500",
-"alio-308501",
-"alio-308503",
-"alio-308505",
-"alio-308507",
-"alio-308510",
-"alio-308542",
-"alio-308543",
-"alio-308541",
-"alio-308540",
-"ce-7bc62287a9c7",
-"ce-eb63e773103f",
-"ce-8ecb6e3f5ad9",
-"ce-88644697a899",
-"ce-6c120017826b",
-"ce-77c7aadf84ee",
-"ce-245f00fb8b7d",
-"ce-eb6c723c5035",
-"ce-f6a120273d2c",
-"ce-83798c84f3c1",
-"ce-d6fcdeaaeec9",
-"ce-51a0821a11dc",
-"ce-5aa5c7981c4c",
-"ce-a754eaeab107",
-"ce-69c8ef6924c0",
-"ce-0a5005b3f385",
-"ce-9e6b19932d14",
-"ce-ffb4a22c786a",
-"ce-d374b5ef74b1",
-"ce-cf61881f3b9c",
-"ce-1eec0a26f22b",
-"ce-4476a816d06b",
-"ce-50334ad9f058",
-"ce-589a398aa62a",
-"ce-12ed88561117",
-"ce-517a29fd65d5",
-"ce-52e73a625c02",
-"ce-fa5883eebb47",
-"ce-7bfb3c2fdd64",
-"ce-aa7a1a92d08c",
-"ce-d54a8fdf5958",
-"ce-9b3b02ca24c5",
-"ce-341dba54c28c",
-"ce-e2bdd477d667",
-"ce-60a8f4419130",
-"ce-67fa148f66d3",
-"ce-c3c6af459445",
-"ce-a297ab02ab0d",
-"ce-2716c05d18dc",
-"ce-700fb4034d40",
-"ce-dfbacd2f5fdb",
-"lk-374599"
-],
+"updated": "2027-01-01T11:21+09:00",
+"new_today": [],
 "sources": {
-"잡알리오": 378,
-"클린아이": 282,
 "recruiter": 39,
 "링커리어": 5
 },
 "cleaneye_note": [
-"예시 {\"ENT_NAME\": \"성동문화재단\", \"SIDO_CD\": \"서울특별시\", \"JOB_TYPE\": \"기간제\", \"WORK_PLACE\": \"null\", \"PUB_DATE\": \"2026-12-14\", \"PUB_END_DATE\": \"2027-01-03\", \"URL\": \"https://job.cleaneye.go.kr/user/ypCareer\", \"NO\": \"82504\"} 총26",
-"05 RemoteDisconnected ",
-"06 RemoteDisconnected ",
-"10 RemoteDisconnected ",
-"15 RemoteDisconnected ",
-"16 RemoteDisconnected ",
-"17 RemoteDisconnected "
+"01 URLError ",
+"02 URLError ",
+"03 URLError ",
+"04 URLError ",
+"05 URLError ",
+"06 URLError ",
+"07 URLError ",
+"08 URLError ",
+"09 URLError ",
+"10 URLError ",
+"11 URLError ",
+"12 URLError ",
+"13 URLError ",
+"14 URLError ",
+"15 URLError ",
+"16 URLError ",
+"17 URLError "
 ]
 }
